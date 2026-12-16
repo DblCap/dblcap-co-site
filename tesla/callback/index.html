@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Tesla sign-in complete</title>
+<style>
+body{font-family:-apple-system,system-ui,sans-serif;max-width:560px;margin:40px auto;padding:0 16px;background:#111;color:#eee}
+textarea{width:100%;box-sizing:border-box;font-family:ui-monospace,Menlo,monospace;font-size:16px;padding:10px;border-radius:8px}
+button{margin-top:10px;padding:10px 16px;font-size:16px;border-radius:8px;border:0}
+</style>
+</head>
+<body>
+<h1>Tesla sign-in complete. You can close this tab.</h1>
+<div id="box" hidden>
+  <p>Your sign-in code (copy it):</p>
+  <textarea id="code" rows="4" readonly></textarea><br>
+  <button id="copy" type="button">Copy code</button>
+</div>
+<p id="err" hidden></p>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search);
+  var code = p.get("code");
+  if (code) {
+    document.getElementById("box").hidden = false;
+    document.getElementById("code").value = code;
+    document.getElementById("copy").onclick = function(){
+      var t = document.getElementById("code"); t.select();
+      if (navigator.clipboard) navigator.clipboard.writeText(code);
+      else document.execCommand("copy");
+    };
+  }
+  var e = p.get("error");
+  if (e) {
+    var el = document.getElementById("err"); el.hidden = false;
+    el.textContent = "Tesla returned an error: " + e + (p.get("error_description") ? " (" + p.get("error_description") + ")" : "");
+  }
+})();
+</script>
+</body>
+</html>
